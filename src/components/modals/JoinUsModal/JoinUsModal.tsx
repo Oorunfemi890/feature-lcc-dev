@@ -45,7 +45,7 @@ const JoinUsModal = ({ isOpen, onClose }: CommonModalProps) => {
 
     return (
         <Modal isOpen={isOpen} onClose={onClose} title="Join Our Church Family">
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-4 m-ctr">
                 <div className="grid grid-cols-2 gap-3">
                     <div>
                         <label className="block text-sm font-medium text-gray-700 mb-1">First Name *</label>

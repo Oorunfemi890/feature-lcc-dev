@@ -1,15 +1,41 @@
 "use client"; 
 import React, { useState } from "react";
-import JoinUsModal  from "@components/modals/JoinUsModal/JoinUsModal";
+import { useRouter, usePathname } from "next/navigation";
+import JoinUsModal from "@components/modals/JoinUsModal/JoinUsModal";
 import CelebrateMeModal from "@components/modals/CelebrateMeModal/CelebrateMeModal";
-import MemberProfileModal  from "@components/modals/MemberProfileModal/MemberProfileModal";
-
+import MemberProfileModal from "@components/modals/MemberProfileModal/MemberProfileModal";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showCelebrateModal, setShowCelebrateModal] = useState(false);
   const [showJoinModal, setShowJoinModal] = useState(false);
   const [showProfileModal, setShowProfileModal] = useState(false);
+  
+  const router = useRouter();
+  const pathname = usePathname();
+
+  const handleNavigation = (section: string) => {
+    if (pathname !== '/') {
+      router.push(`/?scrollTo=${section}`);
+    } else {
+      scrollToSection(section);
+    }
+    
+    setIsMenuOpen(false);
+  };
+
+  const scrollToSection = (section: string) => {
+    const element = document.getElementById(section);
+    if (element) {
+      const navbarHeight = 64; // 4rem = 64px
+      const elementPosition = element.offsetTop - navbarHeight;
+      
+      window.scrollTo({
+        top: elementPosition,
+        behavior: 'smooth'
+      });
+    }
+  };
 
   return (
     <nav className="bg-white/95 backdrop-blur-lg border-b border-gray-200/50 fixed top-0 w-full z-50 shadow-lg">
@@ -17,7 +43,10 @@ const Navbar = () => {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <div className="flex-shrink-0">
-            <div className="flex items-center cursor-pointer">
+            <div 
+              className="flex items-center cursor-pointer"
+              onClick={() => handleNavigation('home')}
+            >
               <div className="w-10 h-10 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full mr-3 flex items-center justify-center shadow-lg">
                 <span className="text-white font-bold text-lg">⛪</span>
               </div>
@@ -30,25 +59,40 @@ const Navbar = () => {
           {/* Desktop Menu */}
           <div className="hidden md:block">
             <div className="ml-10 flex items-baseline space-x-6">
-              <a href="#home" className="text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 hover:bg-indigo-50 hover:scale-105 hover:shadow-md transform">
+              <button 
+                onClick={() => handleNavigation('home')}
+                className="text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 hover:bg-indigo-50 hover:scale-105 hover:shadow-md transform"
+              >
                 Home
-              </a>
-              <a href="#programs" className="text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 hover:bg-indigo-50 hover:scale-105 hover:shadow-md transform">
+              </button>
+              <button 
+                onClick={() => handleNavigation('programs')}
+                className="text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 hover:bg-indigo-50 hover:scale-105 hover:shadow-md transform"
+              >
                 Programs
-              </a>
-              <a href="#services" className="text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 hover:bg-indigo-50 hover:scale-105 hover:shadow-md transform">
+              </button>
+              <button 
+                onClick={() => handleNavigation('services')}
+                className="text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 hover:bg-indigo-50 hover:scale-105 hover:shadow-md transform"
+              >
                 Services
-              </a>
-              <a href="#testimonies" className="text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 hover:bg-indigo-50 hover:scale-105 hover:shadow-md transform">
+              </button>
+              <button 
+                onClick={() => handleNavigation('testimonies')}
+                className="text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 hover:bg-indigo-50 hover:scale-105 hover:shadow-md transform"
+              >
                 Testimonies
-              </a>
-              <a href="#media" className="text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 hover:bg-indigo-50 hover:scale-105 hover:shadow-md transform">
+              </button>
+              <button 
+                onClick={() => handleNavigation('media')}
+                className="text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 hover:bg-indigo-50 hover:scale-105 hover:shadow-md transform"
+              >
                 Media
-              </a>
+              </button>
             </div>
           </div>
 
-          {/* CTA Buttons with Enhanced Hover */}
+          {/* CTA Buttons */}
           <div className="hidden md:flex space-x-3">
             <button 
               onClick={() => setShowCelebrateModal(true)}
@@ -89,41 +133,62 @@ const Navbar = () => {
         {/* Mobile Menu */}
         <div className={`md:hidden transition-all duration-300 ${isMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0 overflow-hidden'}`}>
           <div className="px-2 pt-2 pb-3 space-y-1 bg-white/95 backdrop-blur-lg rounded-lg mt-2 border border-gray-200/50 shadow-lg">
-            <a href="#home" className="text-gray-700 hover:text-indigo-600 block px-3 py-2 rounded-md text-base font-medium transition-all duration-300 hover:bg-indigo-50 hover:scale-105 hover:shadow-md transform">
+            <button 
+              onClick={() => handleNavigation('home')}
+              className="text-gray-700 hover:text-indigo-600 block px-3 py-2 rounded-md text-base font-medium transition-all duration-300 hover:bg-indigo-50 hover:scale-105 hover:shadow-md transform w-full text-left"
+            >
               Home
-            </a>
-            <a href="#programs" className="text-gray-700 hover:text-indigo-600 block px-3 py-2 rounded-md text-base font-medium transition-all duration-300 hover:bg-indigo-50 hover:scale-105 hover:shadow-md transform">
+            </button>
+            <button 
+              onClick={() => handleNavigation('programs')}
+              className="text-gray-700 hover:text-indigo-600 block px-3 py-2 rounded-md text-base font-medium transition-all duration-300 hover:bg-indigo-50 hover:scale-105 hover:shadow-md transform w-full text-left"
+            >
               Programs
-            </a>
-            <a href="#services" className="text-gray-700 hover:text-indigo-600 block px-3 py-2 rounded-md text-base font-medium transition-all duration-300 hover:bg-indigo-50 hover:scale-105 hover:shadow-md transform">
+            </button>
+            <button 
+              onClick={() => handleNavigation('services')}
+              className="text-gray-700 hover:text-indigo-600 block px-3 py-2 rounded-md text-base font-medium transition-all duration-300 hover:bg-indigo-50 hover:scale-105 hover:shadow-md transform w-full text-left"
+            >
               Services
-            </a>
-            <a href="#testimonies" className="text-gray-700 hover:text-indigo-600 block px-3 py-2 rounded-md text-base font-medium transition-all duration-300 hover:bg-indigo-50 hover:scale-105 hover:shadow-md transform">
+            </button>
+            <button 
+              onClick={() => handleNavigation('testimonies')}
+              className="text-gray-700 hover:text-indigo-600 block px-3 py-2 rounded-md text-base font-medium transition-all duration-300 hover:bg-indigo-50 hover:scale-105 hover:shadow-md transform w-full text-left"
+            >
               Testimonies
-            </a>
-            <a href="#media" className="text-gray-700 hover:text-indigo-600 block px-3 py-2 rounded-md text-base font-medium transition-all duration-300 hover:bg-indigo-50 hover:scale-105 hover:shadow-md transform">
+            </button>
+            <button 
+              onClick={() => handleNavigation('media')}
+              className="text-gray-700 hover:text-indigo-600 block px-3 py-2 rounded-md text-base font-medium transition-all duration-300 hover:bg-indigo-50 hover:scale-105 hover:shadow-md transform w-full text-left"
+            >
               Media
-            </a>
+            </button>
             <div className="space-y-2 mt-4">
-              <button className="bg-gradient-to-r from-yellow-500 to-orange-600 text-white block px-3 py-2 rounded-md text-base font-medium text-center hover:from-yellow-600 hover:to-orange-700 transition-all duration-300 w-full shadow-lg hover:shadow-xl hover:scale-105 transform">
+              <button 
+                onClick={() => setShowCelebrateModal(true)}
+                className="bg-gradient-to-r from-yellow-500 to-orange-600 text-white block px-3 py-2 rounded-md text-base font-medium text-center hover:from-yellow-600 hover:to-orange-700 transition-all duration-300 w-full shadow-lg hover:shadow-xl hover:scale-105 transform"
+              >
                 🎉 Celebrate Me
               </button>
-              <button className="bg-gradient-to-r from-indigo-500 to-purple-600 text-white block px-3 py-2 rounded-md text-base font-medium text-center hover:from-indigo-600 hover:to-purple-700 transition-all duration-300 w-full shadow-lg hover:shadow-xl hover:scale-105 transform">
+              <button 
+                onClick={() => setShowJoinModal(true)}
+                className="bg-gradient-to-r from-indigo-500 to-purple-600 text-white block px-3 py-2 rounded-md text-base font-medium text-center hover:from-indigo-600 hover:to-purple-700 transition-all duration-300 w-full shadow-lg hover:shadow-xl hover:scale-105 transform"
+              >
                 Join Us
               </button>
             </div>
           </div>
         </div>
       </div>
+
       {/* Modals */}
       {showCelebrateModal && (
         <CelebrateMeModal isOpen={showCelebrateModal} onClose={() => setShowCelebrateModal(false)} />
       )}
       {showJoinModal && <JoinUsModal isOpen={showJoinModal} onClose={() => setShowJoinModal(false)} />}
       {showProfileModal && <MemberProfileModal isOpen={showProfileModal} onClose={() => setShowProfileModal(false)} />}
-    
     </nav>
   );
 };
 
-export default Navbar
+export default Navbar;

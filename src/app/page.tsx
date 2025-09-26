@@ -7,11 +7,25 @@ import YouTubeServices from "@components/sections/YouTubeServices/YouTubeService
 export default function Home() {
   return (
     <div>
-      <HeroSlider />
-      <UpcomingPrograms />
-      <Services />
-      <Testimonies />
-      <YouTubeServices />
+      <section id="home" className="scroll-mt-16">
+        <HeroSlider />
+      </section>
+      
+      <section id="programs" className="scroll-mt-16">
+        <UpcomingPrograms />
+      </section>
+      
+      <section id="services" className="scroll-mt-16">
+        <Services />
+      </section>
+      
+      <section id="testimonies" className="scroll-mt-16">
+        <Testimonies />
+      </section>
+      
+      <section id="media" className="scroll-mt-16">
+        <YouTubeServices />
+      </section>
     </div>
   );
 }
